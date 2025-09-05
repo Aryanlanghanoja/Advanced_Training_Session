@@ -1,1 +1,1 @@
-# Advanced_Training_Session
+# Advanced Training Session
