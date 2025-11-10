@@ -127,7 +127,7 @@ int main()
     cin.tie(nullptr);
 
     freopen("big.in", "r", stdin);
-    // freopen("output.txt", "w", stdout);
+    freopen("output.txt", "a", stdout);
     Solve();
 
     return 0;
