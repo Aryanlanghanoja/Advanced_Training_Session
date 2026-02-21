@@ -1,71 +1,33 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-struct Person
+class Solution
 {
-    string name;
-    int rollNo;
-
-    Person()
+public:
+    int isPrefixOfWord(string sentence, string searchWord)
     {
-    }
+        // Split the sentence into words
+        istringstream stream(sentence);
+        string word;
+        int index = 1; // 1-based index
 
-    Person(string name, int rollNo)
-    {
-        this->name = name;
-        this->rollNo = rollNo;
+        while (stream >> word)
+        {
+            // Check if the word starts with the searchWord
+            if (word.find(searchWord) == 0)
+            {
+                return index;
+            }
+            index++;
+        }
+
+        // Return -1 if no word starts with the searchWord
+        return -1;
     }
 };
 
-void print_person(Person ***p)
-{
-    for (int i = 0; i < 10; i++)
-    {
-        cout << "Name : " << (*p)[i]->name << " Roll No : " << (*p)[i]->rollNo << endl;
-    }
-}
-
-Person *make_student_array(int n, Person person_array[])
-{
-    for (int i = 0; i < n; i++)
-    {
-        string name;
-        int rollNo;
-
-        cout << "Enter the name and roll number of person " << i + 1 << " :- ";
-        cin >> name >> rollNo;
-
-        person_array[i].name = name;
-        person_array[i].rollNo = rollNo;
-    }
-
-    return person_array;
-}
-
-Person **make_student_array_pointer(int n, Person *arr)
-{
-    Person **person_array = new Person *[n];
-    for (int i = 0; i < n; i++)
-    {
-        person_array[i] = &arr[i];
-    }
-
-    return person_array;
-}
-
-void Solve()
-{
-    int n = 10;
-    Person person_array[n];
-    Person *students = make_student_array(n, person_array);
-    Person **students_pointer = make_student_array_pointer(n, students);
-    Person ***students_pointer_pointer = &students_pointer;
-    print_person(students_pointer_pointer);
-}
-
 int main()
 {
-    Solve();
-
+    cout << "Hello, World!" << endl;
     return 0;
 }
